@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from config.db_conf import get_database
-from schemas.users import UserRequest, UserAuthReponse, UserInfoReponse, UserUpdateRequest
+from schemas.users import UserRequest, UserAuthReponse, UserInfoReponse, UserUpdateRequest, UserChangePasswordRequest
 from crud import users
 from starlette import status
 from utils.reponse import success_reponse
@@ -50,7 +50,14 @@ async def get_user_info(user: User = Depends(get_current_user)):
 
 @router.put("/update")
 async def update_user(user_data: UserUpdateRequest, user: User = Depends(get_current_user),
-                      db: AsyncSession = Depends(get_database)):
+        db: AsyncSession = Depends(get_database)):
     user = await users.update_user_info(user_data, user.username, db)
     return success_reponse(message="更新用户成功", data=UserInfoReponse.model_validate(user))
-    
+
+@router.put("/password")
+async def change_password(pwd: UserChangePasswordRequest, user: User = Depends(get_current_user),
+        db: AsyncSession = Depends(get_database)):
+    result = await users.change_password(user, pwd.old_password, pwd.new_password, db)
+    if not result:
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="旧密码错误")
+    return success_reponse(message="密码修改成功！")

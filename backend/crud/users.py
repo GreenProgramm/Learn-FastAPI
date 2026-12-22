@@ -37,7 +37,7 @@ async def create_token(user_id: int, db: AsyncSession):
     return token
 
 async def authenticate_user(user_data: UserRequest, db: AsyncSession):
-    user = await check_user(user_data.username, db)
+    user = await get_user_by_username(user_data.username, db)
     if not user:
         return None
     if not security.verify_hash_password(user_data.password, user.password):  # user_data.password 明文 user.passwrod密文
@@ -71,4 +71,14 @@ async def update_user_info(user_data: UserUpdateRequest, username: str, db: Asyn
     
     updated_user = await get_user_by_username(username, db)
     return updated_user
+
+async def change_password(user: User, old_password: str, new_password: str, db: AsyncSession):
+    if not security.verify_hash_password(old_password, user.password):
+        return False
     
+    hashed_pwd = security.get_hash_password(new_password)
+    user.password = hashed_pwd
+    db.add(user)
+    await db.commit()
+    await db.refresh(user)
+    return True
