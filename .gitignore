@@ -1,3 +1,15 @@
 .venv/
 __pycache__/
 *.pyc
+
+# 依赖
+node_modules/
+
+# 构建产物/缓存
+.vite/
+dist/
+__pycache__/
+*.pyc
+
+# 环境
+.env
