@@ -5,7 +5,7 @@ from datetime import datetime
 class NewsBase(BaseModel):
     id: int
     title: str
-    decription: Optional[str] = None
+    description: Optional[str] = None
     image: Optional[str] = None
     author: Optional[str] = None
     category_id: int = Field(alias="categoryId")

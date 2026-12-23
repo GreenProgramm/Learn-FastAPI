@@ -11,11 +11,11 @@ export const apiConfig = {
 
 export const aiChatConfig = {
   // OpenAI API地址
-  apiEndpoint: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+  apiEndpoint: 'https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1/chat/completions',
   
-  // API Key (由开发人员指定)
-  apiKey: '你自己的api',
+  // API Key (由开发人员指定)  
+  apiKey: 'sk-ws-H.XYYYXRH.pzwa.MEUCIQD7TlT_y8wiXBnV1rVF1ho0NOcnXY6TC4GKSqP__AMcyAIgJmQFd7JWndUsUJvjeiaN7Pp6Q96FMPt3a4uMGSDMdUQ',  
   
   // 使用的模型
-  model: 'qwen3-max-preview'
+  model: 'qwen3.6-flash'
 }

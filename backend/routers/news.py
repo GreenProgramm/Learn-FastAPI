@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, Query, HTTPException
 from config.db_conf import get_database 
-from crud import news
+from crud import news, news_cache
 from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter(prefix="/api/news", tags=["news"])
@@ -13,7 +13,7 @@ router = APIRouter(prefix="/api/news", tags=["news"])
 @router.get("/categories")
 async def get_categories(db: AsyncSession = Depends(get_database), skip: int = 0, limit: int = 100):
     # 先获取数据库里面新闻分类 → 先定义模型类 → 封装查询数据的方法
-    categories = await news.get_categories(db, skip, limit)
+    categories = await news_cache.get_categories(db, skip, limit)
     return {
         "code": 200,
         "msg": "获取新闻分类成功",
@@ -29,7 +29,7 @@ async def get_news_list(
     page_size: int = Query(10, le=100, alias="pageSize"),
 ):
     offset = (page -1)*page_size
-    news_list = await news.get_news_list(db, category_id, offset, page_size)
+    news_list = await news_cache.get_news_list(db, category_id, offset, page_size)
     total = await news.get_news_count(db, category_id)
     hasMore = True if (offset + len(news_list)) < total else False
     return {
