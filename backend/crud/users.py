@@ -29,11 +29,12 @@ async def create_token(user_id: int, db: AsyncSession):
     user_token = reuslt.scalar_one_or_none()
     if user_token:
         user_token.token = token
-        user_token.expired_at = expired_time
+        user_token.expires_at = expired_time
     else:
         user_token = UserToken(user_id=user_id, token=token, expires_at=expired_time)
         db.add(user_token)
-        await db.commit()
+        
+    await db.commit()
     return token
 
 async def authenticate_user(user_data: UserRequest, db: AsyncSession):

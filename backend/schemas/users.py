@@ -13,7 +13,6 @@ class UserInfoBase(BaseModel):
     gender: Optional[str] = Field(None, max_length=10, description="性别")
     bio: Optional[str] = Field(None, max_length=500, description="个人简介")
 
-
 class UserInfoReponse(UserInfoBase):
     id: int
     username: str
@@ -21,7 +20,6 @@ class UserInfoReponse(UserInfoBase):
     model_config = ConfigDict(
         from_attributes=True  # 允许从 ORM 对象中取值
     )
-
 
 class UserAuthReponse(BaseModel):
     token: str
